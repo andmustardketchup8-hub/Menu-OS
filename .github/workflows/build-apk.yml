@@ -24,7 +24,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+          packages: "platform-tools platforms;android-35 build-tools;34.0.0"
 
       - name: Install Godot 4.4.1
         run: |
@@ -37,8 +37,10 @@ jobs:
           unzip -q templates.tpz -d templates
           cp -r templates/templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
 
-      - name: Import project
-        run: godot --headless --editor --path . --quit
+      - name: Import project and install Android build template
+        run: |
+          godot --headless --editor --path . --quit
+          godot --headless --editor --path . --install-android-build-template --quit
 
       - name: Export Quest APK
         run: godot --headless --path . --export-debug "Meta Quest APK" build/MenuOS.apk
