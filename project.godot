@@ -18,4 +18,3 @@ textures/default_filters/use_nearest_mipmap_filter=false
 
 [xr]
 openxr/enabled=true
-openxr/default_action_map="res://action_map.tres"
