@@ -159,7 +159,13 @@ class MainActivity : Activity() {
     private fun renderApps() {
         if (!::grid.isInitialized) return
         grid.removeAllViews()
-        content.removeViews(1.coerceAtMost(content.childCount), (content.childCount - 1).coerceAtLeast(0))
+        content.removeAllViews()
+        if (currentSection == Section.HOME && query.isBlank()) {
+            val hint = text("Apps on your headset  •  Long-press an app to add or remove a favorite", 11f, Color.rgb(127, 154, 190))
+            hint.setPadding(dp(4), dp(8), dp(4), dp(10))
+            content.addView(hint)
+        }
+        content.addView(grid)
         val filtered = allApps.filter { app ->
             val sectionMatch = when (currentSection) {
                 Section.HOME, Section.ALL -> true
@@ -175,11 +181,6 @@ class MainActivity : Activity() {
                 15f, Color.rgb(174, 191, 218))
             empty.setPadding(dp(18), dp(24), dp(18), dp(24))
             content.addView(empty)
-        }
-        if (currentSection == Section.HOME && query.isBlank()) {
-            val hint = text("Apps on your headset  •  Long-press an app to add or remove a favorite", 11f, Color.rgb(127, 154, 190))
-            hint.setPadding(dp(4), dp(18), dp(4), dp(10))
-            content.addView(hint, 0)
         }
     }
 
